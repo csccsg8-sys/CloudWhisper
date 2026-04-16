@@ -1,0 +1,79 @@
+[project]
+name = "cloudwhisper"
+version = "1.0.0"
+description = "☁️💬 CloudWhisper · 云心私语 — An emotional companion AI framework with warmth and intelligence"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "CloudWhisper Team", email = "hello@cloudwhisper.dev" }
+]
+keywords = [
+    "ai", "emotional-companion", "chatbot", "conversation-ai", 
+    "empathy-ai", "mental-health", "open-source-ai", "llm",
+    "cloudwhisper", "云心私语"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.2.0",
+    "python-dotenv>=1.0.0",
+    "redis>=5.0.0",
+    "psycopg2-binary>=2.9.9",
+    "sqlalchemy>=2.0.0",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.3.0",
+    "mypy>=1.9.0",
+    "pre-commit>=3.7.0",
+]
+qdrant = ["qdrant-client>=1.7.0"]
+tts = ["edge-tts>=6.1.0"]
+
+[project.urls]
+Homepage = "https://github.com/CloudWhisper/CloudWhisper"
+Documentation = "https://github.com/CloudWhisper/CloudWhisper#readme"
+Repository = "https://github.com/CloudWhisper/CloudWhisper"
+Issues = "https://github.com/CloudWhisper/CloudWhisper/issues"
+Discussions = "https://github.com/CloudWhisper/CloudWhisper/discussions"
+Changelog = "https://github.com/CloudWhisper/CloudWhisper/releases"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_ignores = true
